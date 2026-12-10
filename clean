@@ -1,0 +1,16 @@
+# Deletes the whole build folder. Run with: cmake -P clean
+
+set(build_dir "${CMAKE_CURRENT_LIST_DIR}/build")
+
+if(NOT EXISTS "${build_dir}")
+    message(STATUS "Nothing to clean.")
+    return()
+endif()
+
+file(REMOVE_RECURSE "${build_dir}")
+
+if(EXISTS "${build_dir}")
+    message(FATAL_ERROR "Could not delete the build folder. Close the program if it is running, then try again.")
+endif()
+
+message(STATUS "Build folder deleted.")
